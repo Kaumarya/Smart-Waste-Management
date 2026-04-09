@@ -1,0 +1,1098 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Green Loop Innovators</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <style>
+:root {
+        --primary-green: #0F5132;
+        --accent-lime: #A1E44D;
+        --earth-brown: #8B5E3C;
+        --soft-white: #FAFAFA;
+        --card-white: #FFFFFF;
+        --text-dark: #1F2937;
+        --text-gray: #6B7280;
+        --shadow-soft: 0 10px 25px -5px rgba(15, 81, 50, 0.1);
+        --shadow-strong: 0 25px 50px -12px rgba(15, 81, 50, 0.25);
+        --spacer: 8px;
+        --border-radius: 16px;
+        --transition: all 0.3s cubic-bezier(0.4, 0.0, 0.2, 1);
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+        font-family: 'Inter', sans-serif;
+        line-height: 1.6;
+        color: var(--text-dark);
+        background: var(--soft-white);
+        overflow-x: hidden;
+    }
+    /* Utility */
+    .fade-in { opacity: 0; transform: translateY(30px); transition: var(--transition); }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+    .slide-up { transform: translateY(100px); opacity: 0; transition: var(--transition); }
+    .slide-up.visible { transform: translateY(0); opacity: 1; }
+    .pulse-green { animation: pulse-green 2s infinite; }
+    @keyframes pulse-green { 0%,100%{ box-shadow:0 0 0 0 rgba(161,228,77,0.7);} 50%{ box-shadow:0 0 0 20px rgba(161,228,77,0);} }
+    .container { max-width:1440px; margin:0 auto; padding:0 calc(var(--spacer) * 3); }
+    .grid { display:grid; gap: calc(var(--spacer) * 3); }
+    .grid-2 { grid-template-columns: repeat(auto-fit, minmax(300px,1fr)); }
+    .grid-3 { grid-template-columns: repeat(auto-fit, minmax(250px,1fr)); }
+    .grid-4 { grid-template-columns: repeat(auto-fit, minmax(200px,1fr)); }
+
+    /* Nav */
+    .navbar { position:fixed; top:0; width:100%; background:rgba(255,255,255,.95); backdrop-filter: blur(20px); z-index:1000; transition:var(--transition); border-bottom:1px solid rgba(15,81,50,.1); }
+    .nav-container{ display:flex; justify-content:space-between; align-items:center; padding:calc(var(--spacer)*2) calc(var(--spacer)*3); }
+    .logo{ font-family:'Poppins',sans-serif; font-weight:700; font-size:1.5rem; color:var(--primary-green); text-decoration:none; }
+    .nav-menu{ display:flex; gap:calc(var(--spacer)*4); list-style:none; }
+    .nav-link{ text-decoration:none; color:var(--text-dark); font-weight:500; transition:var(--transition); cursor:pointer; }
+    .nav-link:hover,.nav-link.active{ color:var(--primary-green); }
+    .mobile-menu{ display:none; flex-direction:column; cursor:pointer; }
+    .mobile-menu span{ width:25px; height:3px; background:var(--primary-green); margin:3px 0; transition:var(--transition); }
+
+    /* Sections */
+    .page-section{ display:none; min-height:100vh; padding-top:80px; }
+    .page-section.active{ display:block; }
+
+    /* Hero */
+    .hero{ background:linear-gradient(135deg, var(--primary-green) 0%, rgba(15,81,50,.8) 100%); color:white; padding:calc(var(--spacer)*12) 0; position:relative; overflow:hidden; }
+    .hero::before{ content:''; position:absolute; inset:0; background:url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 100" fill="%23A1E44D" opacity="0.1"><polygon points="0,0 0,100 1000,100"/></svg>') no-repeat center/cover; }
+    .hero-content{ position:relative; z-index:2; text-align:center; max-width:800px; margin:0 auto; }
+    .hero h1{ font-family:'Poppins',sans-serif; font-size:clamp(2.5rem,5vw,4rem); font-weight:700; margin-bottom:calc(var(--spacer)*3); line-height:1.2; }
+    .hero p{ font-size:1.25rem; margin-bottom:calc(var(--spacer)*6); opacity:.9; }
+    .cta-button{ display:inline-flex; align-items:center; gap:calc(var(--spacer)*2); background:var(--accent-lime); color:var(--text-dark); padding:calc(var(--spacer)*2) calc(var(--spacer)*4); border-radius:var(--border-radius); text-decoration:none; font-weight:600; font-size:1.125rem; transition:var(--transition); box-shadow:var(--shadow-soft); }
+    .cta-button:hover{ transform:translateY(-2px); box-shadow:var(--shadow-strong); }
+
+    /* Stats */
+    .stats-section{ background:white; padding:calc(var(--spacer)*10) 0; box-shadow:var(--shadow-soft); }
+    .stats-grid{ display:grid; grid-template-columns: repeat(auto-fit,minmax(250px,1fr)); gap:calc(var(--spacer)*4); margin-bottom:calc(var(--spacer)*8); }
+    .stat-card{ text-align:center; padding:calc(var(--spacer)*4); border-radius:var(--border-radius); background:linear-gradient(135deg, var(--soft-white) 0%, white 100%); border:1px solid rgba(15,81,50,.1); transition:var(--transition); }
+    .stat-card:hover{ transform:translateY(-5px); box-shadow:var(--shadow-strong); }
+    .stat-number{ font-family:'Poppins',sans-serif; font-size:3rem; font-weight:700; color:var(--primary-green); display:block; margin-bottom:calc(var(--spacer)*2); }
+    .stat-label{ font-weight:500; color:var(--text-gray); }
+
+    /* SVG */
+    .waste-journey{ max-width:100%; height:300px; margin:calc(var(--spacer)*8) 0; }
+    .waste-path{ stroke:var(--accent-lime); stroke-width:4; fill:none; stroke-dasharray:2000; stroke-dashoffset:2000; animation:draw 3s ease-in-out forwards; }
+    @keyframes draw{ to{ stroke-dashoffset:0; } }
+
+    /* Cards */
+    .card{ background:var(--card-white); border-radius:var(--border-radius); padding:calc(var(--spacer)*4); box-shadow:var(--shadow-soft); transition:var(--transition); border:1px solid rgba(15,81,50,.05); }
+    .card:hover{ transform:translateY(-5px); box-shadow:var(--shadow-strong); }
+    .card-icon{ width:60px; height:60px; background:linear-gradient(135deg, var(--accent-lime), rgba(161,228,77,.8)); border-radius:50%; display:flex; align-items:center; justify-content:center; margin-bottom:calc(var(--spacer)*3); font-size:1.5rem; color:var(--primary-green); }
+    .card h3{ font-family:'Poppins',sans-serif; font-size:1.25rem; font-weight:600; margin-bottom:calc(var(--spacer)*2); color:var(--primary-green); }
+
+    /* Tabs */
+    .tabs{ background:white; border-radius:var(--border-radius); overflow:hidden; box-shadow:var(--shadow-soft); }
+    .tab-nav{ display:flex; background:var(--soft-white); }
+    .tab-button{ flex:1; padding:calc(var(--spacer)*3); background:none; border:none; font-weight:500; cursor:pointer; transition:var(--transition); border-bottom:3px solid transparent; }
+    .tab-button.active{ background:white; border-bottom-color:var(--accent-lime); color:var(--primary-green); font-weight:600; }
+    .tab-content{ padding:calc(var(--spacer)*4); }
+    .tab-pane{ display:none; }
+    .tab-pane.active{ display:block; }
+
+    /* Progress */
+    .progress-bar{ width:100%; height:8px; background:rgba(15,81,50,.1); border-radius:4px; overflow:hidden; margin:calc(var(--spacer)*2) 0; }
+    .progress-fill{ height:100%; background:linear-gradient(90deg, var(--accent-lime), var(--primary-green)); border-radius:4px; transition:width 1s ease-in-out; }
+
+    /* Upload */
+    .upload-widget{ border:2px dashed var(--primary-green); border-radius:var(--border-radius); padding:calc(var(--spacer)*6); text-align:center; transition:var(--transition); cursor:pointer; }
+    .upload-widget:hover{ border-color:var(--accent-lime); background:rgba(161,228,77,.05); }
+    .upload-icon{ font-size:3rem; color:var(--primary-green); margin-bottom:calc(var(--spacer)*2); }
+
+    /* Modal */
+    .modal{ display:none; position:fixed; inset:0; background:rgba(0,0,0,.5); backdrop-filter:blur(5px); z-index:2000; align-items:center; justify-content:center; }
+    .modal.active{ display:flex; }
+    .modal-content{ background:white; border-radius:var(--border-radius); padding:calc(var(--spacer)*6); max-width:720px; width:90%; max-height:80vh; overflow-y:auto; position:relative; animation:modalSlide .3s ease-out; }
+    @keyframes modalSlide{ from{ transform:translateY(-50px); opacity:0;} to{ transform:translateY(0); opacity:1;} }
+    .modal-close{ position:absolute; top:calc(var(--spacer)*2); right:calc(var(--spacer)*3); background:none; border:none; font-size:1.5rem; cursor:pointer; color:var(--text-gray); }
+
+    /* Form */
+    .form-group{ margin-bottom:calc(var(--spacer)*3); }
+    .form-label{ display:block; margin-bottom:var(--spacer); font-weight:500; color:var(--text-dark); }
+    .form-input{ width:100%; padding:calc(var(--spacer)*2); border:2px solid rgba(15,81,50,.1); border-radius:var(--border-radius); font-size:1rem; transition:var(--transition); }
+    .form-input:focus{ outline:none; border-color:var(--accent-lime); box-shadow:0 0 0 3px rgba(161,228,77,.1); }
+    .button{ padding:calc(var(--spacer)*2) calc(var(--spacer)*4); border:none; border-radius:var(--border-radius); font-weight:600; cursor:pointer; transition:var(--transition); }
+    .button-primary{ background:var(--primary-green); color:white; }
+    .button-primary:hover{ background:rgba(15,81,50,.9); }
+    .button-secondary{ background:var(--accent-lime); color:var(--text-dark); }
+
+    /* Dashboard */
+    .dashboard-grid{ display:grid; grid-template-columns: repeat(auto-fit, minmax(300px,1fr)); gap:calc(var(--spacer)*3); margin-bottom:calc(var(--spacer)*6); }
+    .widget{ background:white; border-radius:var(--border-radius); padding:calc(var(--spacer)*4); box-shadow:var(--shadow-soft); }
+    .widget-header{ display:flex; justify-content:space-between; align-items:center; margin-bottom:calc(var(--spacer)*3); }
+    .widget-title{ font-family:'Poppins',sans-serif; font-weight:600; color:var(--primary-green); }
+    .chart-container{ position:relative; height:300px; width:100%; }
+
+    /* Progress Circle */
+    .progress-circle{ width:120px; height:120px; position:relative; margin:0 auto; }
+    .progress-circle svg{ width:100%; height:100%; transform:rotate(-90deg); }
+    .progress-circle-bg{ fill:none; stroke:rgba(15,81,50,.1); stroke-width:8; }
+    .progress-circle-fill{ fill:none; stroke:var(--accent-lime); stroke-width:8; stroke-linecap:round; stroke-dasharray:283; stroke-dashoffset:283; transition:stroke-dashoffset 1s ease-in-out; }
+    .progress-text{ position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); font-family:'Poppins',sans-serif; font-weight:600; font-size:1.25rem; color:var(--primary-green); }
+
+    /* Responsive */
+    @media (max-width:768px){
+      .nav-menu{ display:none; position:absolute; top:100%; left:0; right:0; background:white; flex-direction:column; padding:calc(var(--spacer)*2); box-shadow:var(--shadow-soft); }
+      .nav-menu.active{ display:flex; }
+      .mobile-menu{ display:flex; }
+      .hero{ padding:calc(var(--spacer)*8) 0; }
+      .hero h1{ font-size:2.5rem; }
+      .stats-grid{ grid-template-columns:1fr; }
+      .dashboard-grid{ grid-template-columns:1fr; }
+      .tab-nav{ flex-direction:column; }
+      .grid-2,.grid-3,.grid-4{ grid-template-columns:1fr; }
+    }
+
+    /* Loading */
+    .loading{ display:inline-block; width:20px; height:20px; border:3px solid rgba(15,81,50,.3); border-radius:50%; border-top-color:var(--primary-green); animation:spin 1s ease-in-out infinite; }
+    @keyframes spin{ to{ transform:rotate(360deg);} }
+
+    /* Print */
+    @media print{
+      .navbar, .mobile-menu, .modal, .button{ display:none !important; }
+      .page-section{ display:block !important; page-break-after:always; }
+    }
+
+    /* Accessibility */
+    @media (prefers-reduced-motion:reduce){ *{ animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; } }
+    *:focus{ outline:2px solid var(--accent-lime); outline-offset:2px; }
+    .skip-link{ position:absolute; top:-40px; left:6px; background:var(--primary-green); color:white; padding:8px; text-decoration:none; border-radius:4px; }
+    .skip-link:focus{ top:6px; }
+
+    /* Simple badge grid in rewards modal */
+    .quiz-question{ padding:12px 0; border-bottom:1px solid rgba(15,81,50,.08); }
+    .quiz-options label{ display:flex; align-items:center; gap:10px; cursor:pointer; margin:6px 0; }
+    .badge{ display:inline-block; background:#eef2ff; color:#4338ca; padding:4px 10px; border-radius:999px; font-size:.75rem; font-weight:600; }
+  </style>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  </head>
+<body>
+  <a href="#main" class="skip-link">Skip to main content</a>
+  <nav class="navbar" role="navigation" aria-label="Main navigation">
+    <div class="nav-container">
+      <a href="#" class="logo" aria-label="EcoFlow Home"><i class="fas fa-leaf" aria-hidden="true"></i> Green Loop Innovators</a>
+      <ul class="nav-menu" role="menubar">
+        <li role="none"><a class="nav-link active" data-page="home" role="menuitem">Home</a></li>
+        <li role="none"><a class="nav-link" data-page="training" role="menuitem">Training</a></li>
+        <li role="none"><a class="nav-link" data-page="report" role="menuitem">Report Waste</a></li>
+        <li role="none"><a class="nav-link" data-page="dashboard" role="menuitem">Dashboard</a></li>
+        <li role="none"><a class="nav-link" data-page="admin" role="menuitem">Admin</a></li>
+      </ul>
+      <div class="mobile-menu" aria-label="Toggle mobile menu">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </nav>
+
+  <main id="main">
+    <!-- Home -->
+    <section id="home" class="page-section active" role="main" aria-label="Home page">
+      <div class="hero">
+        <div class="container">
+          <div class="hero-content fade-in">
+            <h1>Transform Your City with Smart Waste Management</h1>
+            <p>Join the green revolution and help create cleaner, smarter cities through AI-powered waste management solutions.</p>
+            <a href="#" class="cta-button pulse-green" data-page="training">
+              <i class="fas fa-rocket" aria-hidden="true"></i>
+              Join the Green Revolution
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="stats-section">
+        <div class="container">
+          <div class="stats-grid">
+            <div class="stat-card slide-up">
+              <span class="stat-number counter" data-target="2547">0</span>
+              <div class="stat-label">Tons Waste Processed</div>
+            </div>
+            <div class="stat-card slide-up">
+              <span class="stat-number counter" data-target="1832">0</span>
+              <div class="stat-label">Tons Recycled</div>
+            </div>
+            <div class="stat-card slide-up">
+              <span class="stat-number counter" data-target="89">0</span>
+              <div class="stat-label">Cities Connected</div>
+            </div>
+            <div class="stat-card slide-up">
+              <span class="stat-number counter" data-target="15420">0</span>
+              <div class="stat-label">Active Users</div>
+            </div>
+          </div>
+
+          <!-- SVG Waste Journey -->
+          <svg class="waste-journey" viewBox="0 0 800 300" aria-label="Waste processing journey visualization">
+            <defs>
+              <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" style="stop-color:#0F5132;stop-opacity:1" />
+                <stop offset="100%" style="stop-color:#A1E44D;stop-opacity:1" />
+              </linearGradient>
+            </defs>
+            <path class="waste-path" d="M50 150 Q200 50, 350 150 T650 150" stroke="url(#gradient)"/>
+            <circle cx="50" cy="150" r="8" fill="#0F5132"><title>Collection Point</title></circle>
+            <circle cx="350" cy="150" r="8" fill="#A1E44D"><title>Processing Center</title></circle>
+            <circle cx="650" cy="150" r="8" fill="#0F5132"><title>Recycling Facility</title></circle>
+            <text x="50" y="180" text-anchor="middle" font-size="12" fill="#6B7280">Collect</text>
+            <text x="350" y="180" text-anchor="middle" font-size="12" fill="#6B7280">Process</text>
+            <text x="650" y="180" text-anchor="middle" font-size="12" fill="#6B7280">Recycle</text>
+          </svg>
+
+          <div class="grid grid-3">
+            <div class="card fade-in">
+              <div class="card-icon"><i class="fas fa-mobile-alt" aria-hidden="true"></i></div>
+              <h3>Mobile Reporting</h3>
+              <p>Instantly report waste issues with photo capture, geolocation, and real-time tracking.</p>
+            </div>
+            <div class="card fade-in">
+              <div class="card-icon"><i class="fas fa-brain" aria-hidden="true"></i></div>
+              <h3>AI Classification</h3>
+              <p>Advanced machine learning algorithms automatically classify and route different waste types.</p>
+            </div>
+            <div class="card fade-in">
+              <div class="card-icon"><i class="fas fa-chart-line" aria-hidden="true"></i></div>
+              <h3>Smart Analytics</h3>
+              <p>Real-time insights and predictive analytics for optimal resource allocation and planning.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Training -->
+    <section id="training" class="page-section" role="main" aria-label="Training hub">
+      <div class="container" style="padding: calc(var(--spacer) * 6) calc(var(--spacer) * 3);">
+        <h1 style="text-align:center; margin-bottom: calc(var(--spacer) * 6); font-family:'Poppins',sans-serif; color:var(--primary-green);">Waste Management Training Hub</h1>
+
+        <div class="tabs" role="tablist">
+          <div class="tab-nav">
+            <button class="tab-button active" role="tab" aria-selected="true" data-tab="dry" id="tab-dry" aria-controls="panel-dry">
+              <i class="fas fa-newspaper" aria-hidden="true"></i> Dry Waste
+            </button>
+            <button class="tab-button" role="tab" aria-selected="false" data-tab="wet" id="tab-wet" aria-controls="panel-wet">
+              <i class="fas fa-apple-alt" aria-hidden="true"></i> Wet Waste
+            </button>
+            <button class="tab-button" role="tab" aria-selected="false" data-tab="hazardous" id="tab-hazardous" aria-controls="panel-hazardous">
+              <i class="fas fa-exclamation-triangle" aria-hidden="true"></i> Hazardous
+            </button>
+          </div>
+
+          <div class="tab-content">
+            <div class="tab-pane active" id="panel-dry" role="tabpanel" aria-labelledby="tab-dry">
+              <h3 style="margin-bottom: calc(var(--spacer) * 3);">Dry Waste Management</h3>
+              <div class="grid grid-2">
+                <div>
+                  <div style="background:#f3f4f6; border-radius:var(--border-radius); padding:calc(var(--spacer)*4); margin-bottom:calc(var(--spacer)*3);">
+                    <i class="fas fa-play-circle" style="font-size:3rem; color:var(--primary-green); margin-bottom:calc(var(--spacer)*2);"></i>
+                    <p><strong>Training Video:</strong> Proper Dry Waste Segregation</p>
+                    <p style="font-size:.875rem; color:var(--text-gray);">Duration: 8 minutes</p>
+                  </div>
+                  <div class="progress-bar"><div class="progress-fill" style="width:65%"></div></div>
+                  <p style="font-size:.875rem; text-align:center; margin-top:var(--spacer);">Progress: 65%</p>
+                </div>
+                <div>
+                  <h4 style="margin-bottom: calc(var(--spacer) * 2);">Key Learning Points:</h4>
+                  <ul style="list-style:none; padding:0;">
+                    <li style="margin-bottom:var(--spacer);"><i class="fas fa-check" style="color:var(--accent-lime); margin-right:var(--spacer);"></i> Paper and cardboard separation</li>
+                    <li style="margin-bottom:var(--spacer);"><i class="fas fa-check" style="color:var(--accent-lime); margin-right:var(--spacer);"></i> Plastic type identification</li>
+                    <li style="margin-bottom:var(--spacer);"><i class="fas fa-check" style="color:var(--accent-lime); margin-right:var(--spacer);"></i> Metal container cleaning</li>
+                    <li style="margin-bottom:var(--spacer);"><i class="fas fa-check" style="color:var(--accent-lime); margin-right:var(--spacer);"></i> Glass handling safety</li>
+                  </ul>
+                  <button class="button button-primary" style="margin-top: calc(var(--spacer) * 3);" onclick="showQuiz('dry')">Take Quiz</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="tab-pane" id="panel-wet" role="tabpanel" aria-labelledby="tab-wet">
+              <h3 style="margin-bottom: calc(var(--spacer) * 3);">Wet Waste Management</h3>
+              <div class="grid grid-2">
+                <div>
+                  <div style="background:#f3f4f6; border-radius:var(--border-radius); padding:calc(var(--spacer)*4); margin-bottom:calc(var(--spacer)*3);">
+                    <i class="fas fa-play-circle" style="font-size:3rem; color:var(--primary-green); margin-bottom:calc(var(--spacer)*2);"></i>
+                    <p><strong>Training Video:</strong> Composting and Organic Waste</p>
+                    <p style="font-size:.875rem; color:var(--text-gray);">Duration: 12 minutes</p>
+                  </div>
+                  <div class="progress-bar"><div class="progress-fill" style="width:30%"></div></div>
+                  <p style="font-size:.875rem; text-align:center; margin-top:var(--spacer);">Progress: 30%</p>
+                </div>
+                <div>
+                  <h4 style="margin-bottom: calc(var(--spacer) * 2);">Key Learning Points:</h4>
+                  <ul style="list-style:none; padding:0;">
+                    <li style="margin-bottom:var(--spacer);"><i class="fas fa-check" style="color:var(--accent-lime); margin-right:var(--spacer);"></i> Food waste composting</li>
+                    <li style="margin-bottom:var(--spacer);"><i class="fas fa-check" style="color:var(--accent-lime); margin-right:var(--spacer);"></i> Garden waste processing</li>
+                    <li style="margin-bottom:var(--spacer);"><i class="fas fa-check" style="color:var(--accent-lime); margin-right:var(--spacer);"></i> Biogas production methods</li>
+                    <li style="margin-bottom:var(--spacer);"><i class="fas fa-check" style="color:var(--accent-lime); margin-right:var(--spacer);"></i> Odor management techniques</li>
+                  </ul>
+                  <button class="button button-primary" style="margin-top: calc(var(--spacer) * 3);" onclick="showQuiz('wet')">Take Quiz</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="tab-pane" id="panel-hazardous" role="tabpanel" aria-labelledby="tab-hazardous">
+              <h3 style="margin-bottom: calc(var(--spacer) * 3);">Hazardous Waste Management</h3>
+              <div class="grid grid-2">
+                <div>
+                  <div style="background:#f3f4f6; border-radius:var(--border-radius); padding:calc(var(--spacer)*4); margin-bottom:calc(var(--spacer)*3);">
+                    <i class="fas fa-play-circle" style="font-size:3rem; color:var(--primary-green); margin-bottom:calc(var(--spacer)*2);"></i>
+                    <p><strong>Training Video:</strong> Safe Hazardous Waste Handling</p>
+                    <p style="font-size:.875rem; color:var(--text-gray);">Duration: 15 minutes</p>
+                  </div>
+                  <div class="progress-bar"><div class="progress-fill" style="width:85%"></div></div>
+                  <p style="font-size:.875rem; text-align:center; margin-top:var(--spacer);">Progress: 85%</p>
+                </div>
+                <div>
+                  <h4 style="margin-bottom: calc(var(--spacer) * 2);">Key Learning Points:</h4>
+                  <ul style="list-style:none; padding:0;">
+                    <li style="margin-bottom:var(--spacer);"><i class="fas fa-check" style="color:var(--accent-lime); margin-right:var(--spacer);"></i> Chemical waste identification</li>
+                    <li style="margin-bottom:var(--spacer);"><i class="fas fa-check" style="color:var(--accent-lime); margin-right:var(--spacer);"></i> Electronic waste disposal</li>
+                    <li style="margin-bottom:var(--spacer);"><i class="fas fa-check" style="color:var(--accent-lime); margin-right:var(--spacer);"></i> Medical waste protocols</li>
+                    <li style="margin-bottom:var(--spacer);"><i class="fas fa-check" style="color:var(--accent-lime); margin-right:var(--spacer);"></i> Safety equipment usage</li>
+                  </ul>
+                  <button class="button button-primary" style="margin-top: calc(var(--spacer) * 3);" onclick="showQuiz('hazardous')">Take Quiz</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Report -->
+    <section id="report" class="page-section" role="main" aria-label="Report waste">
+      <div class="container" style="padding: calc(var(--spacer) * 6) calc(var(--spacer) * 3);">
+        <h1 style="text-align:center; margin-bottom: calc(var(--spacer) * 6); font-family:'Poppins',sans-serif; color:var(--primary-green);">Report Waste Issue</h1>
+
+        <div class="grid grid-2">
+          <div class="card">
+            <h3 style="margin-bottom: calc(var(--spacer) * 3);">Upload Evidence</h3>
+            <div class="upload-widget" onclick="triggerFileUpload()" role="button" tabindex="0" aria-label="Upload waste photo">
+              <div class="upload-icon"><i class="fas fa-camera" aria-hidden="true"></i></div>
+              <p style="font-weight:500; margin-bottom:var(--spacer);">Take a photo or upload image</p>
+              <p style="font-size:.875rem; color:var(--text-gray);">Click to capture or browse files</p>
+            </div>
+            <input type="file" id="photo-input" accept="image/*" capture="camera" style="display:none;" aria-label="Photo upload input">
+            <div id="preview-container" style="display:none; margin-top: calc(var(--spacer) * 3);">
+              <img id="preview-image" style="width:100%; border-radius:var(--border-radius); box-shadow:var(--shadow-soft);" alt="Uploaded waste photo preview">
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 style="margin-bottom: calc(var(--spacer) * 3);">Waste Details</h3>
+            <form id="waste-form">
+              <div class="form-group">
+                <label for="waste-type" class="form-label">Waste Type</label>
+                <select id="waste-type" class="form-input" required>
+                  <option value="">Select waste type</option>
+                  <option value="dry">Dry Waste</option>
+                  <option value="wet">Wet Waste</option>
+                  <option value="hazardous">Hazardous Waste</option>
+                  <option value="electronic">Electronic Waste</option>
+                  <option value="construction">Construction Waste</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="location" class="form-label">Location</label>
+                <div style="display:flex; gap:var(--spacer);">
+                  <input type="text" id="location" class="form-input" placeholder="Auto-detected location" readonly>
+                  <button type="button" class="button button-secondary" onclick="getLocation(this)" aria-label="Get current location">
+                    <i class="fas fa-crosshairs" aria-hidden="true"></i>
+                  </button>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="description" class="form-label">Description</label>
+                <textarea id="description" class="form-input" rows="4" placeholder="Describe the waste issue..." required></textarea>
+              </div>
+
+              <div class="form-group">
+                <label for="urgency" class="form-label">Urgency Level</label>
+                <select id="urgency" class="form-input" required>
+                  <option value="">Select urgency</option>
+                  <option value="low">Low - Can wait a week</option>
+                  <option value="medium">Medium - Should be handled in 2-3 days</option>
+                  <option value="high">High - Needs immediate attention</option>
+                  <option value="critical">Critical - Health hazard</option>
+                </select>
+              </div>
+
+              <button type="submit" class="button button-primary" style="width:100%;">
+                <i class="fas fa-paper-plane" aria-hidden="true"></i> Submit Report
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <div style="margin-top: calc(var(--spacer) * 8);">
+          <h2 style="text-align:center; margin-bottom: calc(var(--spacer) * 4); font-family:'Poppins',sans-serif;">Recent Reports</h2>
+          <div class="grid grid-3">
+            <div class="card">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:calc(var(--spacer) * 2);">
+                <span class="badge" style="background:#fef3c7; color:#d97706;">Pending</span>
+                <span style="font-size:.875rem; color:var(--text-gray);">2 hours ago</span>
+              </div>
+              <h4>Mixed Waste at Park</h4>
+              <p style="font-size:.875rem; color:var(--text-gray); margin:var(--spacer) 0;">Large pile of mixed waste near children's playground.</p>
+              <div style="display:flex; align-items:center; gap:var(--spacer);">
+                <i class="fas fa-map-marker-alt" style="color:var(--text-gray);"></i>
+                <span style="font-size:.875rem;">Central Park, Sector 12</span>
+              </div>
+            </div>
+
+            <div class="card">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:calc(var(--spacer) * 2);">
+                <span class="badge" style="background:#dcfce7; color:#16a34a;">Resolved</span>
+                <span style="font-size:.875rem; color:var(--text-gray);">1 day ago</span>
+              </div>
+              <h4>Overflowing Bin</h4>
+              <p style="font-size:.875rem; color:var(--text-gray); margin:var(--spacer) 0;">Public waste bin overflowing on main street.</p>
+              <div style="display:flex; align-items:center; gap:var(--spacer);">
+                <i class="fas fa-map-marker-alt" style="color:var(--text-gray);"></i>
+                <span style="font-size:.875rem;">MG Road, Near Bus Stop</span>
+              </div>
+            </div>
+
+            <div class="card">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:calc(var(--spacer) * 2);">
+                <span class="badge" style="background:#fee2e2; color:#dc2626;">High Priority</span>
+                <span style="font-size:.875rem; color:var(--text-gray);">3 hours ago</span>
+              </div>
+              <h4>Chemical Spill</h4>
+              <p style="font-size:.875rem; color:var(--text-gray); margin:var(--spacer) 0;">Suspected chemical waste spill near industrial area.</p>
+              <div style="display:flex; align-items:center; gap:var(--spacer);">
+                <i class="fas fa-map-marker-alt" style="color:var(--text-gray);"></i>
+                <span style="font-size:.875rem;">Industrial Zone, Block A</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dashboard -->
+    <section id="dashboard" class="page-section" role="main" aria-label="Citizen dashboard">
+      <div class="container" style="padding: calc(var(--spacer) * 6) calc(var(--spacer) * 3);">
+        <h1 style="text-align:center; margin-bottom: calc(var(--spacer) * 6); font-family:'Poppins',sans-serif; color:var(--primary-green);">My Dashboard</h1>
+
+        <div class="dashboard-grid">
+          <div class="widget">
+            <div class="widget-header">
+              <h3 class="widget-title">Green Points</h3>
+              <i class="fas fa-leaf" style="color:var(--accent-lime); font-size:1.5rem;"></i>
+            </div>
+            <div class="progress-circle">
+              <svg>
+                <circle class="progress-circle-bg" cx="60" cy="60" r="45"></circle>
+                <circle class="progress-circle-fill" cx="60" cy="60" r="45" id="points-progress"></circle>
+              </svg>
+              <div class="progress-text" id="points-text">2,847</div>
+            </div>
+            <p style="text-align:center; margin-top: calc(var(--spacer) * 2); color:var(--text-gray);">153 points to next level</p>
+          </div>
+
+          <div class="widget">
+            <div class="widget-header">
+              <h3 class="widget-title">My Badges</h3>
+              <i class="fas fa-award" style="color:#f59e0b; font-size:1.5rem;"></i>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:calc(var(--spacer)*2); justify-content:center;">
+              <div style="text-align:center;">
+                <div style="width:60px; height:60px; background: linear-gradient(135deg,#f59e0b,#d97706); border-radius:50%; display:flex; align-items:center; justify-content:center; margin-bottom:var(--spacer);">
+                  <i class="fas fa-recycle" style="color:white; font-size:1.5rem;"></i>
+                </div>
+                <p style="font-size:.75rem; font-weight:500;">Eco Warrior</p>
+              </div>
+              <div style="text-align:center;">
+                <div style="width:60px; height:60px; background: linear-gradient(135deg,#10b981,#059669); border-radius:50%; display:flex; align-items:center; justify-content:center; margin-bottom:var(--spacer);">
+                  <i class="fas fa-camera" style="color:white; font-size:1.5rem;"></i>
+                </div>
+                <p style="font-size:.75rem; font-weight:500;">Reporter</p>
+              </div>
+              <div style="text-align:center;">
+                <div style="width:60px; height:60px; background: linear-gradient(135deg,#8b5cf6,#7c3aed); border-radius:50%; display:flex; align-items:center; justify-content:center; margin-bottom:var(--spacer);">
+                  <i class="fas fa-graduation-cap" style="color:white; font-size:1.5rem;"></i>
+                </div>
+                <p style="font-size:.75rem; font-weight:500;">Scholar</p>
+              </div>
+              <div style="text-align:center;">
+                <div style="width:60px; height:60px; background:#e5e7eb; border-radius:50%; display:flex; align-items:center; justify-content:center; margin-bottom:var(--spacer); border:2px dashed #9ca3af;">
+                  <i class="fas fa-lock" style="color:#9ca3af; font-size:1.5rem;"></i>
+                </div>
+                <p style="font-size:.75rem; color:var(--text-gray);">Champion</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="widget">
+            <div class="widget-header">
+              <h3 class="widget-title">Upcoming Pickups</h3>
+              <i class="fas fa-truck" style="color:var(--primary-green); font-size:1.5rem;"></i>
+            </div>
+            <div style="space-y: calc(var(--spacer) * 2);">
+              <div style="display:flex; justify-content:space-between; align-items:center; padding:calc(var(--spacer)*2); background:var(--soft-white); border-radius:var(--border-radius); margin-bottom:calc(var(--spacer)*2);">
+                <div>
+                  <p style="font-weight:500;">Dry Waste</p>
+                  <p style="font-size:.875rem; color:var(--text-gray);">Tomorrow, 9:00 AM</p>
+                </div>
+                <i class="fas fa-newspaper" style="color:var(--primary-green);"></i>
+              </div>
+              <div style="display:flex; justify-content:space-between; align-items:center; padding:calc(var(--spacer)*2); background:var(--soft-white); border-radius:var(--border-radius); margin-bottom:calc(var(--spacer)*2);">
+                <div>
+                  <p style="font-weight:500;">Wet Waste</p>
+                  <p style="font-size:.875rem; color:var(--text-gray);">Sep 3, 7:00 AM</p>
+                </div>
+                <i class="fas fa-apple-alt" style="color:var(--accent-lime);"></i>
+              </div>
+            </div>
+            <button class="button button-primary" onclick="showRewardsModal()" style="width:100%; margin-top: calc(var(--spacer) * 3);"><i class="fas fa-gift"></i> Redeem Rewards</button>
+          </div>
+        </div>
+
+        <div class="grid grid-2" style="margin-top: calc(var(--spacer) * 6);">
+          <div class="widget">
+            <div class="widget-header">
+              <h3 class="widget-title">My Reports Status</h3>
+              <i class="fas fa-chart-pie" style="color:var(--primary-green); font-size:1.5rem;"></i>
+            </div>
+            <div class="chart-container"><canvas id="reportsChart"></canvas></div>
+          </div>
+          <div class="widget">
+            <div class="widget-header">
+              <h3 class="widget-title">Monthly Activity</h3>
+              <i class="fas fa-calendar-alt" style="color:var(--accent-lime); font-size:1.5rem;"></i>
+            </div>
+            <div class="chart-container"><canvas id="activityChart"></canvas></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Admin -->
+    <section id="admin" class="page-section" role="main" aria-label="Admin dashboard">
+      <div class="container" style="padding: calc(var(--spacer) * 6) calc(var(--spacer) * 3);">
+        <h1 style="text-align:center; margin-bottom: calc(var(--spacer) * 6); font-family:'Poppins',sans-serif; color:var(--primary-green);">Admin Dashboard</h1>
+
+        <div class="dashboard-grid">
+          <div class="widget">
+            <div class="widget-header">
+              <h3 class="widget-title">Bin Fill Levels</h3>
+              <i class="fas fa-trash-alt" style="color:var(--primary-green); font-size:1.5rem;"></i>
+            </div>
+            <div style="space-y: calc(var(--spacer) * 2);">
+              <div style="margin-bottom: calc(var(--spacer) * 3);">
+                <div style="display:flex; justify-content:space-between; margin-bottom:var(--spacer);">
+                  <span>Sector 1 - Main Street</span>
+                  <span style="color:#dc2626; font-weight:600;">95%</span>
+                </div>
+                <div class="progress-bar"><div class="progress-fill" style="width:95%; background:linear-gradient(90deg,#dc2626,#ef4444);"></div></div>
+              </div>
+              <div style="margin-bottom: calc(var(--spacer) * 3);">
+                <div style="display:flex; justify-content:space-between; margin-bottom:var(--spacer);">
+                  <span>Sector 2 - Park Area</span>
+                  <span style="color:#d97706; font-weight:600;">78%</span>
+                </div>
+                <div class="progress-bar"><div class="progress-fill" style="width:78%; background:linear-gradient(90deg,#d97706,#f59e0b);"></div></div>
+              </div>
+              <div style="margin-bottom: calc(var(--spacer) * 3);">
+                <div style="display:flex; justify-content:space-between; margin-bottom:var(--spacer);">
+                  <span>Sector 3 - Residential</span>
+                  <span style="color:#16a34a; font-weight:600;">34%</span>
+                </div>
+                <div class="progress-bar"><div class="progress-fill" style="width:34%;"></div></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="widget">
+            <div class="widget-header">
+              <h3 class="widget-title">Route Status</h3>
+              <i class="fas fa-route" style="color:var(--accent-lime); font-size:1.5rem;"></i>
+            </div>
+            <div style="space-y: calc(var(--spacer) * 2);">
+              <div style="display:flex; justify-content:space-between; align-items:center; padding:calc(var(--spacer)*2); background:var(--soft-white); border-radius:var(--border-radius); margin-bottom:calc(var(--spacer)*2);">
+                <div><p style="font-weight:500;">Route A</p><p style="font-size:.875rem; color:var(--text-gray);">Driver: John Doe</p></div>
+                <span class="badge" style="background:#dcfce7; color:#16a34a;">Active</span>
+              </div>
+              <div style="display:flex; justify-content:space-between; align-items:center; padding:calc(var(--spacer)*2); background:var(--soft-white); border-radius:var(--border-radius); margin-bottom:calc(var(--spacer)*2);">
+                <div><p style="font-weight:500;">Route B</p><p style="font-size:.875rem; color:var(--text-gray);">Driver: Jane Smith</p></div>
+                <span class="badge" style="background:#fef3c7; color:#d97706;">Delayed</span>
+              </div>
+              <div style="display:flex; justify-content:space-between; align-items:center; padding:calc(var(--spacer)*2); background:var(--soft-white); border-radius:var(--border-radius);">
+                <div><p style="font-weight:500;">Route C</p><p style="font-size:.875rem; color:var(--text-gray);">Driver: Mike Wilson</p></div>
+                <span class="badge" style="background:#dcfce7; color:#16a34a;">Completed</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="widget">
+            <div class="widget-header">
+              <h3 class="widget-title">Recent Alerts</h3>
+              <i class="fas fa-exclamation-triangle" style="color:#f59e0b; font-size:1.5rem;"></i>
+            </div>
+            <div style="space-y: calc(var(--spacer) * 2);">
+              <div style="display:flex; align-items:start; gap:calc(var(--spacer)*2); padding:calc(var(--spacer)*2); background:#fef2f2; border-radius:var(--border-radius); border-left:4px solid #dc2626; margin-bottom:calc(var(--spacer)*2);">
+                <i class="fas fa-exclamation-circle" style="color:#dc2626; margin-top:calc(var(--spacer)/2);"></i>
+                <div style="flex:1;"><p style="font-weight:500; font-size:.875rem;">Bin Overflow Alert</p><p style="font-size:.75rem; color:var(--text-gray);">Sector 1, Main Street - 5 min ago</p></div>
+              </div>
+              <div style="display:flex; align-items:start; gap:calc(var(--spacer)*2); padding:calc(var(--spacer)*2); background:#fffbeb; border-radius:var(--border-radius); border-left:4px solid #d97706; margin-bottom:calc(var(--spacer)*2);">
+                <i class="fas fa-clock" style="color:#d97706; margin-top:calc(var(--spacer)/2);"></i>
+                <div style="flex:1;"><p style="font-weight:500; font-size:.875rem;">Route Delay</p><p style="font-size:.75rem; color:var(--text-gray);">Route B - 15 min behind schedule</p></div>
+              </div>
+              <div style="display:flex; align-items:start; gap:calc(var(--spacer)*2); padding:calc(var(--spacer)*2); background:#f0fdf4; border-radius:var(--border-radius); border-left:4px solid #16a34a;">
+                <i class="fas fa-check-circle" style="color:#16a34a; margin-top:calc(var(--spacer)/2);"></i>
+                <div style="flex:1;"><p style="font-weight:500; font-size:.875rem;">Route Completed</p><p style="font-size:.75rem; color:var(--text-gray);">Route C - All pickups completed</p></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-2" style="margin-top: calc(var(--spacer) * 6);">
+          <div class="widget">
+            <div class="widget-header">
+              <h3 class="widget-title">Waste Trends</h3>
+              <div style="display:flex; gap:var(--spacer);">
+                <select id="period-filter" style="padding:calc(var(--spacer)*1); border:1px solid rgba(15,81,50,.2); border-radius:6px; font-size:.875rem;">
+                  <option value="week">This Week</option>
+                  <option value="month">This Month</option>
+                  <option value="year">This Year</option>
+                </select>
+              </div>
+            </div>
+            <div class="chart-container"><canvas id="wasteTrendsChart"></canvas></div>
+          </div>
+          <div class="widget">
+            <div class="widget-header">
+              <h3 class="widget-title">Performance Metrics</h3>
+              <i class="fas fa-tachometer-alt" style="color:var(--primary-green); font-size:1.5rem;"></i>
+            </div>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:calc(var(--spacer) * 3);">
+              <div style="text-align:center;">
+                <div style="font-size:2rem; font-weight:700; color:var(--primary-green); margin-bottom:var(--spacer);">94%</div>
+                <div style="font-size:.875rem; color:var(--text-gray);">Collection Rate</div>
+              </div>
+              <div style="text-align:center;">
+                <div style="font-size:2rem; font-weight:700; color:var(--accent-lime); margin-bottom:var(--spacer);">87%</div>
+                <div style="font-size:.875rem; color:var(--text-gray);">Recycling Rate</div>
+              </div>
+              <div style="text-align:center;">
+                <div style="font-size:2rem; font-weight:700; color:var(--earth-brown); margin-bottom:var(--spacer);">2.3m</div>
+                <div style="font-size:.875rem; color:var(--text-gray);">Avg Response Time</div>
+              </div>
+              <div style="text-align:center;">
+                <div style="font-size:2rem; font-weight:700; color:#f59e0b; margin-bottom:var(--spacer);">$12.5k</div>
+                <div style="font-size:.875rem; color:var(--text-gray);">Monthly Savings</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Rewards Modal -->
+  <div class="modal" id="rewards-modal" role="dialog" aria-labelledby="rewards-title" aria-describedby="rewards-desc">
+    <div class="modal-content">
+      <button class="modal-close" onclick="hideModal('rewards-modal')" aria-label="Close rewards modal">&times;</button>
+      <h2 id="rewards-title" style="margin-bottom: calc(var(--spacer) * 3); font-family:'Poppins',sans-serif; color:var(--primary-green);">Redeem Rewards</h2>
+      <p id="rewards-desc" style="margin-bottom: calc(var(--spacer) * 4); color:var(--text-gray);">Use your green points to redeem amazing rewards!</p>
+      <div class="grid grid-2" style="gap: calc(var(--spacer) * 2);">
+        <div class="card" style="text-align:center;">
+          <i class="fas fa-coffee" style="font-size:2rem; color:var(--earth-brown); margin-bottom:calc(var(--spacer)*2);"></i>
+          <h4>Coffee Voucher</h4>
+          <p style="color:var(--text-gray); margin:var(--spacer) 0;">Free coffee at partner cafes</p>
+          <div style="font-weight:600; color:var(--primary-green); margin: calc(var(--spacer) * 2) 0;">500 points</div>
+          <button class="button button-primary" style="width:100%;">Redeem</button>
+        </div>
+        <div class="card" style="text-align:center;">
+          <i class="fas fa-tree" style="font-size:2rem; color:var(--accent-lime); margin-bottom:calc(var(--spacer)*2);"></i>
+          <h4>Plant a Tree</h4>
+          <p style="color:var(--text-gray); margin:var(--spacer) 0;">We'll plant a tree in your name</p>
+          <div style="font-weight:600; color:var(--primary-green); margin: calc(var(--spacer) * 2) 0;">1000 points</div>
+          <button class="button button-primary" style="width:100%;">Redeem</button>
+        </div>
+        <div class="card" style="text-align:center;">
+          <i class="fas fa-shopping-bag" style="font-size:2rem; color:var(--primary-green); margin-bottom:calc(var(--spacer)*2);"></i>
+          <h4>Eco Shopping Bag</h4>
+          <p style="color:var(--text-gray); margin:var(--spacer) 0;">Sustainable shopping bag</p>
+          <div style="font-weight:600; color:var(--primary-green); margin: calc(var(--spacer) * 2) 0;">750 points</div>
+          <button class="button button-primary" style="width:100%;">Redeem</button>
+        </div>
+        <div class="card" style="text-align:center;">
+          <i class="fas fa-gift" style="font-size:2rem; color:#f59e0b; margin-bottom:calc(var(--spacer)*2);"></i>
+          <h4>Surprise Box</h4>
+          <p style="color:var(--text-gray); margin:var(--spacer) 0;">Mystery eco-friendly products</p>
+          <div style="font-weight:600; color:var(--primary-green); margin: calc(var(--spacer) * 2) 0;">2000 points</div>
+          <button class="button button-primary" style="width:100%;">Redeem</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quiz Modal (10-question dynamic) -->
+  <div class="modal" id="quiz-modal" role="dialog" aria-labelledby="quiz-title">
+    <div class="modal-content">
+      <button class="modal-close" onclick="hideModal('quiz-modal')" aria-label="Close quiz modal">&times;</button>
+      <h2 id="quiz-title" style="margin-bottom: calc(var(--spacer) * 3); font-family:'Poppins',sans-serif; color:var(--primary-green);">Waste Management Quiz</h2>
+      <div id="quiz-content"></div>
+      <div id="quiz-actions" style="display:none; margin-top:16px;">
+        <button class="button button-primary" id="quiz-submit-btn" style="width:100%;">Submit Quiz</button>
+      </div>
+      <div id="quiz-result" style="display:none; text-align:center;">
+        <i class="fas fa-check-circle" style="font-size:4rem; color:var(--accent-lime); margin-bottom:calc(var(--spacer)*2);"></i>
+        <h3 style="color:var(--primary-green); margin-bottom:calc(var(--spacer)*2);" id="quiz-score-title">Great Job!</h3>
+        <p style="margin-bottom: calc(var(--spacer) * 3);" id="quiz-points-earned">You've earned 50 green points!</p>
+        <button class="button button-primary" onclick="hideModal('quiz-modal')">Continue Learning</button>
+      </div>
+    </div>
+  </div>
+  <script>
+function showPage(pageId) {
+      document.querySelectorAll('.page-section').forEach(s => s.classList.remove('active'));
+      document.getElementById(pageId).classList.add('active');
+
+      document.querySelectorAll('.nav-link').forEach(link => link.classList.remove('active'));
+      const active = document.querySelector('[data-page="'+pageId+'"]');
+      if (active) active.classList.add('active');
+
+      if (pageId === 'admin') setTimeout(initAdminCharts, 100);
+      if (pageId === 'dashboard') setTimeout(initDashboardCharts, 100);
+    }
+
+    function animateCounter(el, start, end, duration) {
+      let startTime = null;
+      function loop(time) {
+        if (!startTime) startTime = time;
+        const progress = Math.min((time - startTime) / duration, 1);
+        const current = Math.floor(progress * (end - start) + start);
+        el.textContent = current.toLocaleString();
+        if (progress < 1) requestAnimationFrame(loop);
+      }
+      requestAnimationFrame(loop);
+    }
+
+    function animateProgressCircle(id, percentage) {
+      const circle = document.getElementById(id);
+      if (circle) {
+        const circumference = 2 * Math.PI * 45;
+        const offset = circumference - (percentage / 100) * circumference;
+        circle.style.strokeDashoffset = offset;
+      }
+    }
+
+    function initTabs() {
+      document.querySelectorAll('.tab-button').forEach(button => {
+        button.addEventListener('click', () => {
+          const tabId = button.dataset.tab;
+          document.querySelectorAll('.tab-button').forEach(btn => { btn.classList.remove('active'); btn.setAttribute('aria-selected','false'); });
+          document.querySelectorAll('.tab-pane').forEach(pane => pane.classList.remove('active'));
+          button.classList.add('active'); button.setAttribute('aria-selected','true');
+          document.getElementById('panel-'+tabId).classList.add('active');
+        });
+      });
+    }
+
+    function initMobileMenu() {
+      const mobileMenu = document.querySelector('.mobile-menu');
+      const navMenu = document.querySelector('.nav-menu');
+      mobileMenu.addEventListener('click', () => navMenu.classList.toggle('active'));
+    }
+
+    function initNavigation() {
+      document.querySelectorAll('.nav-link').forEach(link => {
+        link.addEventListener('click', (e) => { e.preventDefault(); showPage(link.dataset.page); });
+      });
+      document.querySelectorAll('[data-page]').forEach(el => {
+        if (!el.classList.contains('nav-link')) {
+          el.addEventListener('click', (e) => { e.preventDefault(); showPage(el.dataset.page); });
+        }
+      });
+    }
+
+    /* ---------- FILE UPLOAD ---------- */
+    function triggerFileUpload(){ document.getElementById('photo-input').click(); }
+    function initFileUpload(){
+      const photoInput = document.getElementById('photo-input');
+      const previewContainer = document.getElementById('preview-container');
+      const previewImage = document.getElementById('preview-image');
+      if (!photoInput) return;
+      photoInput.addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (file) {
+          const reader = new FileReader();
+          reader.onload = (ev) => { previewImage.src = ev.target.result; previewContainer.style.display='block'; };
+          reader.readAsDataURL(file);
+        }
+      });
+    }
+
+    /* ---------- LOCATION ---------- */
+    function getLocation(buttonEl) {
+      const locationInput = document.getElementById('location');
+      if (!buttonEl) return;
+      const originalHTML = buttonEl.innerHTML;
+      buttonEl.innerHTML = '<div class="loading"></div>';
+      buttonEl.disabled = true;
+
+      if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(
+          (position) => {
+            const { latitude, longitude } = position.coords;
+            locationInput.value = `${latitude.toFixed(6)}, ${longitude.toFixed(6)}`;
+            buttonEl.innerHTML = originalHTML;
+            buttonEl.disabled = false;
+            setTimeout(() => { locationInput.value = 'Panipat, Haryana, India'; }, 1000); // demo reverse geocode
+          },
+          () => {
+            alert('Unable to get location. Please enter manually.');
+            buttonEl.innerHTML = originalHTML;
+            buttonEl.disabled = false;
+            locationInput.removeAttribute('readonly');
+          }
+        );
+      } else {
+        alert('Geolocation is not supported by this browser.');
+        buttonEl.innerHTML = originalHTML;
+        buttonEl.disabled = false;
+      }
+    }
+
+    /* ---------- FORMS ---------- */
+    function initForms() {
+      const wasteForm = document.getElementById('waste-form');
+      if (!wasteForm) return;
+      wasteForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const submitButton = wasteForm.querySelector('button[type="submit"]');
+        const originalText = submitButton.innerHTML;
+        submitButton.innerHTML = '<div class="loading"></div> Submitting...';
+        submitButton.disabled = true;
+        setTimeout(() => {
+          alert('Waste report submitted successfully!');
+          wasteForm.reset();
+          const pc = document.getElementById('preview-container');
+          if (pc) pc.style.display = 'none';
+          document.getElementById('location').setAttribute('readonly', true);
+          submitButton.innerHTML = originalText;
+          submitButton.disabled = false;
+        }, 1200);
+      });
+    }
+
+    /* ---------- MODALS ---------- */
+    function showModal(id){ document.getElementById(id).classList.add('active'); document.body.style.overflow='hidden'; }
+    function hideModal(id){ document.getElementById(id).classList.remove('active'); document.body.style.overflow='auto'; }
+    function showRewardsModal(){ showModal('rewards-modal'); }
+
+    /* ---------- QUIZ (10 questions) ---------- */
+    const QUIZZES = {
+      dry: [
+        { q: "Which items belong to dry waste?", options: ["Paper, cardboard, metals", "Food scraps, garden waste", "Batteries, chemicals"], a: 0 },
+        { q: "Before recycling plastic bottles, you should:", options: ["Crush and cap tightly", "Rinse and remove caps/labels if required", "Fill with water"], a: 1 },
+        { q: "Glass should be:", options: ["Mixed with food waste", "Handled carefully and kept separate", "Thrown in hazardous bin"], a: 1 },
+        { q: "Cardboard boxes are best recycled when they are:", options: ["Wet", "Oily", "Clean and flattened"], a: 2 },
+        { q: "Metal cans before recycling should be:", options: ["Unwashed", "Rinsed to remove residue", "Painted"], a: 1 },
+        { q: "Which is NOT dry waste?", options: ["Newspaper", "Banana peel", "Aluminium foil"], a: 1 },
+        { q: "Shredded paper is best:", options: ["Composted or bagged before recycling", "Thrown loosely", "Burned"], a: 0 },
+        { q: "Tetra packs are usually:", options: ["Landfill only", "Multi-layer and require special recycling", "Hazardous"], a: 1 },
+        { q: "E-waste like old chargers should be:", options: ["With plastics", "With metals", "At e-waste collection points"], a: 2 },
+        { q: "Which logo indicates recyclability?", options: ["Skull symbol", "Mobius loop (three arrows)", "No symbol"], a: 1 }
+      ],
+      wet: [
+        { q: "Wet waste primarily includes:", options: ["Organic/food waste", "Glass", "Metal"], a: 0 },
+        { q: "Composting needs:", options: ["Air & moisture balance", "Only water", "No air"], a: 0 },
+        { q: "Citrus peels in compost:", options: ["Never allowed", "Can be added in moderation", "Must be microwaved"], a: 1 },
+        { q: "Kitchen oil should be:", options: ["Poured into sink", "Absorbed & binned or collected for recycling", "Mixed with dry waste"], a: 1 },
+        { q: "Which speeds up composting?", options: ["Chopping scraps small", "Plastic bags", "Metal cans"], a: 0 },
+        { q: "Leachate (liquid) from wet waste is:", options: ["Harmless", "A potential pollutant", "A perfume"], a: 1 },
+        { q: "Odor control in compost is helped by:", options: ["Adding browns/dry leaves", "Adding water only", "Sealing airtight"], a: 0 },
+        { q: "Garden clippings:", options: ["Landfill only", "Can be composted or mulched", "Hazardous"], a: 1 },
+        { q: "Biogas is produced by:", options: ["Aerobic digestion", "Anaerobic digestion", "Magic"], a: 1 },
+        { q: "Cooked food leftovers:", options: ["Can be composted (local rules apply)", "Are hazardous", "Go with metals"], a: 0 }
+      ],
+      hazardous: [
+        { q: "Hazardous waste includes:", options: ["Batteries, chemicals, paints", "Paper & glass", "Food peels"], a: 0 },
+        { q: "E-waste should be disposed:", options: ["In mixed waste", "At authorized e-waste centers", "In compost"], a: 1 },
+        { q: "Medical sharps should be:", options: ["Wrapped & thrown loosely", "Placed in puncture-proof container", "Composted"], a: 1 },
+        { q: "Chemical containers:", options: ["Rinsed and handled per label", "Thrown with dry waste", "Burned"], a: 0 },
+        { q: "Mercury thermometers:", options: ["Regular bin", "Handled by hazardous waste service", "Compost"], a: 1 },
+        { q: "Fluorescent bulbs contain:", options: ["Helium", "Mercury traces", "Oxygen"], a: 1 },
+        { q: "PPE for hazardous handling includes:", options: ["Gloves, masks, goggles", "Sandals", "No protection"], a: 0 },
+        { q: "Spill response first step:", options: ["Ignite to evaporate", "Isolate area & assess", "Ignore"], a: 1 },
+        { q: "Old paint cans:", options: ["Drain into sink", "Dispose via hazardous program", "Compost"], a: 1 },
+        { q: "Battery terminals before storage:", options: ["Left bare", "Taped to prevent shorting", "Soaked in water"], a: 1 }
+      ]
+    };
+
+    function renderQuiz(quizKey){
+      const questions = QUIZZES[quizKey];
+      const content = document.getElementById('quiz-content');
+      const actions = document.getElementById('quiz-actions');
+      const result = document.getElementById('quiz-result');
+      result.style.display = 'none';
+      content.innerHTML = '';
+      questions.forEach((item, idx) => {
+        const qWrap = document.createElement('div');
+        qWrap.className = 'quiz-question';
+        const qTitle = document.createElement('p');
+        qTitle.innerHTML = '<strong>Q'+(idx+1)+'.</strong> '+item.q;
+        const opts = document.createElement('div');
+        opts.className = 'quiz-options';
+        item.options.forEach((opt, oi) => {
+          const id = `q_${idx}_${oi}`;
+          const label = document.createElement('label');
+          label.setAttribute('for', id);
+          label.innerHTML = '<input type="radio" id="'+id+'" name="q'+idx+'" value="'+oi+'"> '+opt;
+          opts.appendChild(label);
+        });
+        qWrap.appendChild(qTitle);
+        qWrap.appendChild(opts);
+        content.appendChild(qWrap);
+      });
+      actions.style.display = 'block';
+      const submitBtn = document.getElementById('quiz-submit-btn');
+      submitBtn.onclick = () => submitQuiz(quizKey);
+    }
+
+    function showQuiz(wasteType){ showModal('quiz-modal'); renderQuiz(wasteType); }
+
+    function submitQuiz(quizKey){
+      const questions = QUIZZES[quizKey];
+      let correct = 0;
+      questions.forEach((item, idx) => {
+        const chosen = document.querySelector('input[name="q'+idx+'"]:checked');
+        const val = chosen ? parseInt(chosen.value,10) : -1;
+        if (val === item.a) correct++;
+      });
+      const percent = Math.round((correct / questions.length) * 100);
+      const pointsEarned = correct * 5; // 5 points per correct answer
+
+      document.getElementById('quiz-content').innerHTML = '';
+      document.getElementById('quiz-actions').style.display = 'none';
+      const result = document.getElementById('quiz-result');
+      document.getElementById('quiz-score-title').textContent = `Score: ${correct}/${questions.length} (${percent}%)`;
+      document.getElementById('quiz-points-earned').textContent = `You've earned ${pointsEarned} green points!`;
+      result.style.display = 'block';
+
+      // Update dashboard points
+      const pointsText = document.getElementById('points-text');
+      const current = parseInt(pointsText.textContent.replace(/,/g,''), 10) || 0;
+      const target = current + pointsEarned;
+      animateCounter(pointsText, current, target, 800);
+      // animate circle (assume 4000 max for demo)
+      const newPct = Math.min(100, Math.round((target % 4000) / 40));
+      animateProgressCircle('points-progress', newPct);
+    }
+
+    /* ---------- CHARTS ---------- */
+    function initDashboardCharts() {
+      const reportsCtx = document.getElementById('reportsChart');
+      if (reportsCtx && !reportsCtx.chart) {
+        reportsCtx.chart = new Chart(reportsCtx, {
+          type: 'doughnut',
+          data: {
+            labels: ['Resolved', 'Pending', 'In Progress'],
+            datasets: [{ data: [65, 20, 15], backgroundColor: ['#A1E44D', '#f59e0b', '#0F5132'] }]
+          },
+          options: { responsive:true, maintainAspectRatio:false, plugins:{ legend:{ position:'bottom' } } }
+        });
+      }
+      const activityCtx = document.getElementById('activityChart');
+      if (activityCtx && !activityCtx.chart) {
+        activityCtx.chart = new Chart(activityCtx, {
+          type: 'line',
+          data: {
+            labels: ['Week 1', 'Week 2', 'Week 3', 'Week 4'],
+            datasets: [{ label:'Reports Submitted', data:[12,19,15,25], borderColor:'#A1E44D', backgroundColor:'rgba(161,228,77,0.1)', tension:0.4 }]
+          },
+          options: { responsive:true, maintainAspectRatio:false, plugins:{ legend:{ display:false } }, scales:{ y:{ beginAtZero:true } } }
+        });
+      }
+    }
+
+    function initAdminCharts(){
+      const wasteTrendsCtx = document.getElementById('wasteTrendsChart');
+      if (wasteTrendsCtx && !wasteTrendsCtx.chart) {
+        wasteTrendsCtx.chart = new Chart(wasteTrendsCtx, {
+          type: 'bar',
+          data: {
+            labels: ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],
+            datasets: [
+              { label:'Dry Waste', data:[65,59,80,81,56,45,67], backgroundColor:'#0F5132' },
+              { label:'Wet Waste', data:[45,34,56,67,43,32,45], backgroundColor:'#A1E44D' },
+              { label:'Hazardous', data:[12,8,15,18,9,6,11], backgroundColor:'#8B5E3C' }
+            ]
+          },
+          options: {
+            responsive:true, maintainAspectRatio:false,
+            plugins:{ legend:{ position:'bottom' } },
+            scales:{ x:{ stacked:true }, y:{ stacked:true, beginAtZero:true } }
+          }
+        });
+      }
+    }
+
+    /* ---------- SCROLL ANIMATIONS ---------- */
+    function initScrollAnimations() {
+      const observer = new IntersectionObserver((entries)=>{
+        entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
+      }, { threshold:0.1, rootMargin:'0px 0px -50px 0px' });
+      document.querySelectorAll('.fade-in, .slide-up').forEach(el => observer.observe(el));
+    }
+
+    /* ---------- PERIOD FILTER ---------- */
+    function initPeriodFilter(){
+      const pf = document.getElementById('period-filter');
+      if (pf) pf.addEventListener('change', (e)=> console.log('Filtering data for period:', e.target.value));
+    }
+
+    /* ---------- ACCESSIBILITY ---------- */
+    function initAccessibility(){
+      document.querySelectorAll('[role="button"][tabindex="0"]').forEach(el => {
+        el.addEventListener('keydown',(e)=>{ if (e.key==='Enter' || e.key===' ') { e.preventDefault(); el.click(); } });
+      });
+      document.querySelectorAll('.modal').forEach(modal => {
+        modal.addEventListener('keydown', (e)=>{ if (e.key==='Escape') hideModal(modal.id); });
+      });
+    }
+
+    /* ---------- INIT ---------- */
+    document.addEventListener('DOMContentLoaded', function() {
+      initNavigation();
+      initMobileMenu();
+      initTabs();
+      initFileUpload();
+      initForms();
+      initScrollAnimations();
+      initPeriodFilter();
+      initAccessibility();
+
+      // counters
+      setTimeout(()=>{ document.querySelectorAll('.counter').forEach(el => {
+        const target = parseInt(el.dataset.target,10); animateCounter(el, 0, target, 2000);
+      }); }, 500);
+
+      // progress circle
+      setTimeout(()=>{ animateProgressCircle('points-progress', 75); }, 800);
+
+      // auto location text (demo)
+      setTimeout(()=>{
+        const locationInput = document.getElementById('location');
+        if (locationInput) {
+          locationInput.value = 'Detecting location...';
+          setTimeout(()=>{ locationInput.value = 'Panipat, Haryana, India'; }, 1500);
+        }
+      }, 1000);
+    });
+
+    // resize
+    window.addEventListener('resize', () => {
+      if (document.getElementById('dashboard').classList.contains('active')) setTimeout(initDashboardCharts, 100);
+      if (document.getElementById('admin').classList.contains('active')) setTimeout(initAdminCharts, 100);
+    });
+  </script>
+  </body>
+</html>
